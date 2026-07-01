@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-pmu}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-pmu_secret}
+      POSTGRES_DB: ${DB_NAME:-pmudb}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-pmu} -d ${DB_NAME:-pmudb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: api
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: postgres://${DB_USER:-pmu}:${DB_PASSWORD:-pmu_secret}@db:5432/${DB_NAME:-pmudb}
+      PORT: "8080"
+      STTP_ADDR: ${STTP_ADDR:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Sub-path prefix served by nginx-proxy in production (e.g. /grid_sense/).
+        # Set VITE_BASE_PATH in the server .env file. Leave unset for local use.
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+    depends_on:
+      - api
+
+# No named volumes — data is stored in ./data/postgres on the host for
+# easy inspection, backup, and migration between machines.

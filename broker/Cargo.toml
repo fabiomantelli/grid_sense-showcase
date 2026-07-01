@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "crates/chronos-broker",
+    "crates/chronos-sim",
+]
+resolver = "2"

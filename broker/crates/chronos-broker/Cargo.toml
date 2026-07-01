@@ -1,0 +1,21 @@
+[package]
+name = "grid-sense-broker"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "grid-sense-broker"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["ws"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dashmap = "6"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
+tower-http = { version = "0.6", features = ["cors"] }
+anyhow = "1"

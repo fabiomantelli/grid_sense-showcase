@@ -1,0 +1,7 @@
+# Automatically loaded by Docker Compose alongside docker-compose.yml for local development.
+# In production, use: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  frontend:
+    ports:
+      - "3000:80"   # expose nginx directly on localhost:3000

@@ -1,0 +1,12 @@
+.env
+*.env.local
+data/raw/*.csv
+data/raw/*.parquet
+data/postgres/
+__pycache__/
+*.pyc
+node_modules/
+pitch/
+.claude/settings.local.json
+target/
+*.tsbuildinfo

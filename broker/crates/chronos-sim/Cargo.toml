@@ -1,0 +1,18 @@
+[package]
+name = "grid-sense-sim"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "grid-sense-sim"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = { version = "0.8", features = ["small_rng"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+futures = "0.3"

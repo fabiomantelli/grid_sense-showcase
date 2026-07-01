@@ -1,0 +1,20 @@
+# Production overlay — join the external nginx-proxy network so grid_sense is
+# reachable via the host reverse proxy (e.g. nginx-proxy at /grid_sense/).
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  api:
+    networks:
+      - default
+      - proxy-net
+
+  frontend:
+    networks:
+      - default
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
